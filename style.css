@@ -200,3 +200,16 @@ h1,h2,h3{font-family:"Manrope","Noto Sans KR",sans-serif;font-weight:800;line-he
 @media (max-width:760px){.gal .rl{right:-30%;width:130vw}.gal .h1{right:70%}.gal .h2{right:40%}.gal .h3{right:8%}}
 @media (prefers-reduced-motion:reduce){.gal .hg{animation:none}}
 .t-frame h1,.t-frame h2,.t-frame h3{word-break:keep-all}
+
+/* fx 2026-12-24: 페이지 전환, 읽기 진행 막대, 누름 반응 (지원 안 하는 브라우저는 그냥 무시) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fxout .16s cubic-bezier(.23,1,.32,1) both}
+::view-transition-new(root){animation:fxin .34s cubic-bezier(.23,1,.32,1) both}
+@keyframes fxout{to{opacity:0}}
+@keyframes fxin{from{opacity:0;transform:translateY(12px)}}
+@supports (animation-timeline:scroll()){
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:9999;pointer-events:none;background:var(--ember,var(--acc,var(--ac,var(--y,#e8551f))));transform-origin:0 50%;transform:scaleX(0);animation:fxprog linear both;animation-timeline:scroll(root)}
+@keyframes fxprog{to{transform:scaleX(1)}}
+}
+.btn:active,.btns a:active,a[class*="btn"]:active,button:active{scale:.97}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.btn:active,.btns a:active,a[class*="btn"]:active,button:active{scale:none}}
